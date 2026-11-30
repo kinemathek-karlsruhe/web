@@ -124,6 +124,8 @@ return [
         'kinemathek.mb.reihen'           => 'Current series',
         'kinemathek.mb.showProgram'      => 'Show programme',
         'kinemathek.venue.unterwegs'     => 'Out & about',
+        'kinemathek.mb.boxoffice'        => 'Box office',
+        'kinemathek.mb.office'           => 'Office',
         'kinemathek.mb.support'          => 'Kindly supported by Filmförderung Baden-Württemberg and the City of Karlsruhe',
 
         // Versions (spelled-out subtitle markers in the detail panel)

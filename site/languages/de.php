@@ -134,6 +134,8 @@ return [
         'kinemathek.mb.reihen'           => 'Aktuelle Reihen',
         'kinemathek.mb.showProgram'      => 'Spielplan anzeigen',
         'kinemathek.venue.unterwegs'     => 'Unterwegs',
+        'kinemathek.mb.boxoffice'        => 'Kasse',
+        'kinemathek.mb.office'           => 'Büro',
         'kinemathek.mb.support'          => 'Mit freundlicher Unterstützung von Filmförderung Baden-Württemberg und Stadt Karlsruhe',
 
         // Fassungen (spelled-out subtitle markers in the detail panel)

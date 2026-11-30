@@ -10,8 +10,8 @@
 <footer class="colophon">
   <p>
     <strong>Kinemathek Karlsruhe</strong>, Kaiserpassage 6, 76133 Karlsruhe<span class="sep">|</span>
-    Kasse: <a href="tel:+4972183189585">Tel. 0721&#8201;-&#8201;83189585</a>,
-    Büro: <a href="tel:+4972183189580">0721&#8201;-&#8201;83189580</a>
+    <?= html(t('kinemathek.mb.boxoffice', 'Kasse')) ?>: <a href="tel:+4972183189585">Tel. 0721&#8201;-&#8201;83189585</a>,
+    <?= html(t('kinemathek.mb.office', 'Büro')) ?>: <a href="tel:+4972183189580">0721&#8201;-&#8201;83189580</a>
   </p>
   <p class="support">
     <?= html(t('kinemathek.mb.support')) ?>
