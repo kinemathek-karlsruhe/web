@@ -15,6 +15,9 @@
   </p>
   <p class="support">
     <?= html(t('kinemathek.mb.support')) ?>
+    <?php if ($vouchers = $site->find('kontakt/gutscheine')): ?>
+      <span class="sep">|</span><a href="<?= $vouchers->url() ?>"><?= html($vouchers->title()) ?></a>
+    <?php endif ?>
     <?php if ($legal = $site->find('datenschutz')): ?>
       <span class="sep">|</span><a href="<?= $legal->url() ?>"><?= html($legal->title()) ?></a>
     <?php endif ?>
