@@ -45,6 +45,15 @@ return [
 			"pattern" => ["spielplan", "spielplan/(:all)"],
 			"action" => fn () => go(site()->url(), 301),
 		],
+		// Doppelte alte Seite auf oberster Ebene -> die gepflegte unter „Wir“.
+		[
+			"pattern" => "mitglied-werden",
+			"action" => fn () => go(url("ueber-uns/mitglied-werden"), 301),
+		],
+		[
+			"pattern" => "en/mitglied-werden",
+			"action" => fn () => go(url("en/ueber-uns/mitglied-werden"), 301),
+		],
 	],
 
 	"kinemathek" => [
