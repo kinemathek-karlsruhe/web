@@ -1252,6 +1252,20 @@ body {
 .prose-mb a { color: inherit; text-decoration: underline; text-underline-offset: .14em; }
 .prose-mb strong { font-weight: 700; }
 .prose-mb img { max-width: 100%; height: auto; border: 1px solid var(--line); }
+.prose-mb figure { margin: 1rem 0; }
+.tp-image figcaption, .prose-mb figcaption {
+  margin-top: .3rem;
+  font-size: .76rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.prose-mb table { width: 100%; border-collapse: collapse; margin: 0 0 .75em; }
+.prose-mb :is(th, td) { padding: .35rem .5rem; text-align: left; border-bottom: 1px solid var(--line); }
+.prose-mb th { font-size: .76rem; font-weight: 500; color: var(--ink-soft); }
+.prose-mb td { font-weight: 700; }
+/* Knopf im Fließtext: (link: … text: … class: btn) */
+.prose-mb a.btn { text-decoration: none; font-size: .95rem; }
+.prose-mb a.btn:hover { color: var(--paper); }
 .prose-mb hr { border: 0; border-top: 1px solid var(--line); margin: 1.2em 0; }
 
 /* Unterseiten-Karteikarten (snippet `subpage-cards`): Bildband oben, Text

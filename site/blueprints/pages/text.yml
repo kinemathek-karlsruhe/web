@@ -42,7 +42,13 @@ sections:
         label: Bild
         type: files
         multiple: false
-        uploads: true
+        translate: false
+        query: page.images
+        uploads:
+          template: bild
+        help: >-
+          Steht groß zwischen Einleitung und Text. Der Alt-Text des Bildes
+          erscheint als Bildunterschrift.
 
   subpages:
     type: pages

@@ -24,9 +24,13 @@
     <?php if ($page->intro()->isNotEmpty()): ?>
       <p class="intro"><?= $page->intro()->kti() ?></p>
     <?php endif ?>
-    <?php if ($image = $page->content()->get('mainimage')->toFile()): ?>
+    <?php /* Dateireferenz: immer aus der Default-Sprache (s. cardImage()) */ ?>
+    <?php if ($image = $page->content($kirby->defaultLanguage()?->code())->get('mainimage')->toFile()): ?>
       <figure class="tp-image">
-        <img src="<?= $image->resize(1200)->url() ?>" alt="<?= $image->alt()->or($page->title())->esc() ?>">
+        <img src="<?= $image->resize(1400)->url() ?>" alt="<?= $image->alt()->or($page->title())->esc() ?>">
+        <?php if ($image->alt()->isNotEmpty()): ?>
+          <figcaption><?= $image->alt()->esc() ?></figcaption>
+        <?php endif ?>
       </figure>
     <?php endif ?>
     <?php if ($page->text()->isNotEmpty()): ?>
