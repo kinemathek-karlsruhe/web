@@ -161,6 +161,13 @@ same listing/detail/ICS plumbing as the Showing's), `text`(textarea — the desc
 **Poster/Still files** (`poster.yml`/`still.yml`): `alt`(text), `source`(text, default TMDB),
 `caption`(text / textarea). Written by `attachPoster()`.
 
+**Bild-Unterschriften** (`bild.yml`, `event-image.yml`, `default.yml`): `caption` (übersetzbar)
++ `credit` (`translate: false`, nur der Name). Ausgabe immer über das Snippet `image-caption`
+bzw. die File-Methoden `captionText()`/`creditText()`/`captionLine()` — `creditText()` liest
+aus der Default-Sprache und setzt „Foto:“ davor (nicht doppelt). `default.yml` existiert, damit
+alte Veranstaltungsbilder ohne Vorlage die Felder sofort haben; Felder mit `event-image.yml`
+synchron halten (gemeinsame Teile in `blueprints/fields/image-*.yml`).
+
 **Translation contract** (multilang; enforced via `translate: false` in the blueprints —
 keep blueprint, TMDB sync and this list in agreement): TRANSLATABLE are Film
 `title/synopsis/genre/series/keywords`, Showing `title/sonderinfo/keywords`, Event

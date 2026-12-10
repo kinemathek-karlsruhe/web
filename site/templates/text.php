@@ -28,9 +28,7 @@
     <?php if ($image = $page->content($kirby->defaultLanguage()?->code())->get('mainimage')->toFile()): ?>
       <figure class="tp-image">
         <img src="<?= $image->resize(1400)->url() ?>" alt="<?= $image->alt()->or($page->title())->esc() ?>">
-        <?php if ($image->alt()->isNotEmpty()): ?>
-          <figcaption><?= $image->alt()->esc() ?></figcaption>
-        <?php endif ?>
+        <?php snippet('image-caption', ['file' => $image, 'altFallback' => true]) ?>
       </figure>
     <?php endif ?>
     <?php if ($page->text()->isNotEmpty()): ?>

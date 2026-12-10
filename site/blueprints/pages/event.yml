@@ -183,6 +183,10 @@ columns:
             multiple: false
             layout: cards
             query: page.images
+            uploads:
+              template: event-image
             # File refs are shared across languages.
             translate: false
-            help: Schlüsselbild für die Programm-Ansicht.
+            help: >-
+              Schlüsselbild für die Programm-Ansicht. Bildunterschrift und
+              Fotograf:in trägt man direkt am Bild ein (Bild anklicken).

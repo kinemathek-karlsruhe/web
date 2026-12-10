@@ -896,6 +896,15 @@ body {
   height: auto;
   border: 1px solid var(--line);
 }
+.d-still figcaption {
+  margin-top: .3rem;
+  font-size: .72rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+/* Fotocredit: eigene Zeile-in-der-Zeile, etwas leiser als die Unterschrift */
+:is(.d-still, .tp-image) figcaption .credit { white-space: nowrap; }
+:is(.d-still, .tp-image) figcaption .credit:not(:first-child)::before { content: "· "; }
 .d-syn { margin: 0 0 .8rem; font-size: .85rem; line-height: 1.45; }
 .d-actions { margin: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
 .btn {

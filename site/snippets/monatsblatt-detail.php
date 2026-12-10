@@ -58,6 +58,7 @@ $seriesUrl = $seriesUrl ?? null;
                    ~45 collapsed panels would otherwise pull every still */ ?>
           <img data-src="<?= $still->resize(900)->url() ?>"
                alt="<?= $still->alt()->or($title)->esc() ?>">
+          <?php snippet('image-caption', ['file' => $still]) ?>
         </figure>
       <?php endif ?>
       <?php if ($synHtml !== ''): ?><div class="d-syn"><?= $synHtml ?></div><?php endif ?>

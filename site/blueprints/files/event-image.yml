@@ -1,0 +1,19 @@
+title: Veranstaltungsbild
+icon: image
+
+# Schlüsselbild einer Veranstaltung. Dieselben Felder trägt `default.yml`, damit
+# die vor dieser Vorlage hochgeladenen Bilder (ohne Vorlage) sie auch zeigen —
+# beide Dateien gemeinsam ändern.
+accept:
+  mime: image/jpeg, image/png, image/webp
+
+fields:
+  caption:
+    extends: fields/image-caption
+  credit:
+    extends: fields/image-credit
+  alt:
+    label: Alt-Text
+    type: text
+    icon: text
+    help: Kurze Bildbeschreibung für Screenreader (wird nicht angezeigt).

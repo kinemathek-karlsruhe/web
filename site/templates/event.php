@@ -61,6 +61,7 @@ $relatedFilm = $page->relatedFilm();
       <?php if ($image): ?>
         <figure class="d-still">
           <img src="<?= $image->resize(900)->url() ?>" alt="<?= $image->alt()->or($page->displayTitle())->esc() ?>">
+          <?php snippet('image-caption', ['file' => $image]) ?>
         </figure>
       <?php endif ?>
       <?php if ($page->text()->isNotEmpty()): ?>

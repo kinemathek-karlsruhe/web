@@ -27,12 +27,13 @@ $bilderAside = function () use ($bilder, $sticky) { ?>
     <aside class="tc-side<?= $sticky ? ' is-sticky' : '' ?>">
       <?php foreach ($bilder as $bild): ?>
         <?php $caption = $bild->alt()->or($bild->filename())->esc() ?>
+        <?php $lightbox = esc($bild->captionLine(true) ?: $bild->filename(), 'attr') ?>
         <?php $isGross = $bild->groesse()->value() === 'gross' ?>
         <figure class="tc-img<?= $isGross ? ' is-large' : '' ?>">
           <?php if ($bild->link()->isNotEmpty()): /* eigener Link → öffnet die Adresse */ ?>
             <a href="<?= $bild->link()->esc() ?>" rel="noopener noreferrer" target="_blank">
           <?php else: /* kein Link → Lightbox */ ?>
-            <a href="<?= $bild->url() ?>" data-fancybox="collection-bilder" data-caption="<?= $caption ?>">
+            <a href="<?= $bild->url() ?>" data-fancybox="collection-bilder" data-caption="<?= $lightbox ?>">
           <?php endif ?>
             <img
               src="<?= $bild->resize($isGross ? 900 : 300)->url() ?>"

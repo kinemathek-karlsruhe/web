@@ -1,0 +1,7 @@
+label: Foto / Copyright
+type: text
+icon: user
+# Ein Name, keine Übersetzung — gilt für alle Sprachen.
+translate: false
+placeholder: z. B. Katja Sievers
+help: Nur den Namen eintragen — „Foto:“ wird automatisch davorgesetzt.

@@ -47,8 +47,9 @@ sections:
         uploads:
           template: bild
         help: >-
-          Steht groß zwischen Einleitung und Text. Der Alt-Text des Bildes
-          erscheint als Bildunterschrift.
+          Steht groß zwischen Einleitung und Text. Darunter erscheinen
+          Bildunterschrift und Fotograf:in des Bildes (leere Unterschrift →
+          der Alt-Text springt ein).
 
   subpages:
     type: pages

@@ -1,0 +1,17 @@
+title: Bild
+icon: image
+
+# Gilt für jede Datei OHNE eigene Vorlage — v. a. die Veranstaltungsbilder,
+# die vor `event-image.yml` hochgeladen wurden. So haben auch sie sofort
+# Bildunterschrift und Fotograf:in, ohne Umstellen und ohne Migration.
+# Felder synchron mit `event-image.yml` halten.
+fields:
+  caption:
+    extends: fields/image-caption
+  credit:
+    extends: fields/image-credit
+  alt:
+    label: Alt-Text
+    type: text
+    icon: text
+    help: Kurze Bildbeschreibung für Screenreader (wird nicht angezeigt).

@@ -10,10 +10,24 @@ accept:
 
 fields:
   alt:
-    label: Alt-Text / Bildunterschrift
+    label: Alt-Text
     type: text
     icon: text
-    help: Beschreibung für Screenreader; dient auch als Lightbox-Unterschrift.
+    help: >-
+      Beschreibung für Screenreader. Solange die Bildunterschrift leer ist,
+      wird der Alt-Text auf Text- und Bereichsseiten als Unterschrift gezeigt.
+  caption:
+    label: Bildunterschrift
+    type: text
+    icon: text
+    help: Wird unter dem Bild (bzw. in der Lightbox) angezeigt.
+  credit:
+    label: Foto / Copyright
+    type: text
+    icon: user
+    translate: false
+    placeholder: z. B. Katja Sievers
+    help: Nur den Namen eintragen — „Foto:“ wird automatisch davorgesetzt.
   groesse:
     label: Darstellung
     type: radio

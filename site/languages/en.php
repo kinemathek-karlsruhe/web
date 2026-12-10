@@ -35,6 +35,7 @@ return [
         'kinemathek.tickets'      => 'Tickets',
         'kinemathek.tickets.mars' => 'Tickets (Mars EDV)',
         'kinemathek.free'         => 'Free admission',
+        'kinemathek.photo'        => 'Photo',
         'kinemathek.calendar'     => 'Add to calendar (.ics)',
         'kinemathek.venue'        => 'Venue',
         'kinemathek.past'         => '(past)',

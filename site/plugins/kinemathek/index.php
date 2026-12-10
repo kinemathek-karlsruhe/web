@@ -182,6 +182,46 @@ App::plugin('kinemathek/core', [
                 : Kinemathek\Kinemathek::localDate($field->toDate(), $format),
     ],
 
+    'fileMethods' => [
+        /**
+         * Bildunterschrift für die öffentliche Seite (Klartext). `caption` ist
+         * übersetzbar (Content-Merge = Fallback auf Deutsch). Mit $altFallback
+         * springt der Alt-Text ein — so wie Text-/Bereichsseiten ihn vor dem
+         * eigenen Feld schon als Unterschrift gezeigt haben.
+         */
+        'captionText' => function (bool $altFallback = false): string {
+            $caption = trim($this->content()->get('caption')->value() ?? '');
+            if ($caption === '' && $altFallback) {
+                $caption = trim($this->content()->get('alt')->value() ?? '');
+            }
+            return $caption;
+        },
+
+        /**
+         * „Foto: Name“ oder ''. `credit` ist `translate: false` → aus der
+         * Default-Sprache lesen: eine leer geschriebene EN-Kopie überdeckt
+         * sonst den deutschen Wert (s. CLAUDE.md, Kartenbild/Reihen-Filter).
+         */
+        'creditText' => function (): string {
+            $lang   = $this->kirby()->defaultLanguage()?->code();
+            $credit = trim($this->content($lang)->get('credit')->value() ?? '');
+            if ($credit === '') {
+                return '';
+            }
+            // Wer „Foto: …“ / „© …“ schon selbst schreibt, bekommt es nicht doppelt
+            if (preg_match('/^(fotos?\b|photos?\b|©|\(c\))/iu', $credit)) {
+                return $credit;
+            }
+            return t('kinemathek.photo', 'Foto') . ': ' . $credit;
+        },
+
+        /** Unterschrift + Credit in einer Zeile, z. B. für die Lightbox. */
+        'captionLine' => fn (bool $altFallback = false): string => implode(' — ', array_filter([
+            $this->captionText($altFallback),
+            $this->creditText(),
+        ])),
+    ],
+
     // Cross-type page methods for the ICS export. Showings and Events both
     // carry a `date` field, so these work uniformly on either.
     'pageMethods' => [
