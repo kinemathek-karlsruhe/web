@@ -78,8 +78,10 @@ class Feed
     {
         $isEvent = $page->intendedTemplate()->name() === 'event';
         $film    = $page->film();
-        $when    = Kinemathek::localDate($page->timestamp(), 'long')
-                 . ' · ' . $page->venueLabel();
+        $when    = implode(' · ', [
+            Kinemathek::localDate($page->timestamp(), 'long'),
+            ...self::hints($page),
+        ]);
 
         // Short plain-text summary (<description>) and the full HTML
         // (<content:encoded>) — readers/apps pick whichever they show.
@@ -90,9 +92,6 @@ class Feed
         $body = $isEvent ? $page->text() : $film?->synopsis();
         if ($body !== null && $body->isNotEmpty()) {
             $html[] = $body->kt()->value();
-        }
-        if ($page->subtitles()->isNotEmpty()) {
-            $html[] = '<p>' . esc(t('kinemathek.showing.version', 'Fassung') . ': ' . $page->subtitles()->commaList()) . '</p>';
         }
         if ($page->freeAdmission()->toBool()) {
             $html[] = '<p>' . esc(t('kinemathek.free', 'Freier Eintritt')) . '</p>';
@@ -106,12 +105,16 @@ class Feed
             $summary .= ' – ' . \Kirby\Toolkit\Str::excerpt($body->kt()->value(), 280);
         }
 
-        $title = $isEvent || $film === null || $film->title()->isEmpty()
-            ? $page->displayTitle()
-            : $film->title()->value();
+        // The date leads the title („Do. 10.12., 19:00 – Titel"), so an app
+        // that shows only titles still says when.
+        $title = Kinemathek::localDate($page->timestamp(), 'feed') . ' – '
+            . ($isEvent || $film === null || $film->title()->isEmpty()
+                ? $page->displayTitle()
+                : $film->title()->value());
 
-        // pubDate = the screening/event date: the app lists items in program
-        // order, and "published" means nothing for a dated program entry.
+        // pubDate stays the screening/event date ON PURPOSE (decided 2026-12):
+        // Kirby keeps no "went online" date, only modified() — and that would
+        // shoot an entry to the top of the app on every typo fix in the Panel.
         $x   = [];
         $x[] = '<item>';
         $x[] = '<title>' . self::esc($title) . '</title>';
@@ -129,6 +132,27 @@ class Feed
         $x[] = '</item>';
 
         return implode("\n", $x);
+    }
+
+    /**
+     * The short notes of a date, in print order: room (Saal/Box/Foyer/
+     * Unterwegs), Fassung (OmU …), Gespräch. Shared with the ICS description
+     * (Ics::occurrence()) so both feeds say the same.
+     *
+     * @return string[]
+     */
+    public static function hints(Page $page): array
+    {
+        $hints = [$page->venueLabel()];
+        if ($page->subtitles()->isNotEmpty()) {
+            $hints[] = $page->subtitles()->commaList();
+        }
+        if ($page->hasDiscussion()->toBool()) {
+            $hints[] = rtrim($page->intendedTemplate()->name() === 'event'
+                ? t('kinemathek.event.discussion', 'Mit Gespräch.')
+                : t('kinemathek.showing.discussion', 'Mit Filmgespräch.'), '.');
+        }
+        return $hints;
     }
 
     /**

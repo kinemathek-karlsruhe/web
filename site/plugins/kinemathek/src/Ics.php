@@ -134,7 +134,7 @@ class Ics
      *
      * Showing: SUMMARY = the film's title (own title as fallback), DTEND from
      * the film's runtime. Event: DTEND from endDate (multi-day), else default.
-     * DESCRIPTION: Sonderinfo, synopsis/text, Fassung, then the ticket link
+     * DESCRIPTION: room · Fassung · Gespräch, Sonderinfo, synopsis/text, then the ticket link
      * (or „Freier Eintritt").
      */
     public static function occurrence(\Kirby\Cms\Page $page): ?array
@@ -148,7 +148,9 @@ class Ics
         $defaultDur = max(1, (int) (option('kinemathek.ics.defaultDuration') ?? 120));
         $isEvent    = $page->intendedTemplate()->name() === 'event';
         $film       = $page->film(); // Showing → Film|null, Event → always null
-        $parts      = [];
+        // First line: room · Fassung · Gespräch (LOCATION alone gets lost in
+        // many calendar views) — the same notes as in the RSS feed.
+        $parts      = [implode(' · ', Feed::hints($page))];
 
         if ($page->sonderinfo()->isNotEmpty()) {
             $parts[] = $page->sonderinfo()->value();
@@ -183,9 +185,6 @@ class Ics
             }
         }
 
-        if ($page->subtitles()->isNotEmpty()) {
-            $parts[] = t('kinemathek.showing.version', 'Fassung') . ': ' . $page->subtitles()->commaList();
-        }
         if ($page->freeAdmission()->toBool()) {
             $parts[] = t('kinemathek.free', 'Freier Eintritt');
         } elseif ($page->ticketUrl()->isNotEmpty()) {

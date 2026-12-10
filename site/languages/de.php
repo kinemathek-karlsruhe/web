@@ -34,6 +34,7 @@ return [
         'kinemathek.date.dow'      => 'EE',          // Monatsblatt day bar ("Mo")
         'kinemathek.date.month'    => 'LLLL',        // Monatsblatt month marker
         'kinemathek.date.detail'   => 'EE d. LLLL',  // Monatsblatt detail panel
+        'kinemathek.date.feed'     => 'EE dd.MM., HH:mm', // RSS item title ("Do. 10.12., 19:00")
 
         // Content-type fallback names (displayTitle when nothing is set)
         'kinemathek.showing' => 'Vorstellung',

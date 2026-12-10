@@ -122,6 +122,9 @@ node --check site/plugins/kinemathek-tmdb/index.js   # the Panel field is no-bui
   ein Item je Termin mit vollem Text + Bild als `enclosure`), beide auch unter `/en/`. Routen im
   Plugin `kinemathek/core` (`language: '*'`), Logik in `Kinemathek\Feed`; die VEVENT-Daten kommen
   aus `Ics::occurrence()` — dieselbe Quelle wie die Einzel-`.ics` an Vorstellung/Event.
+  Hinweise (Raum · Fassung · Gespräch) aus `Feed::hints()` stehen in beiden Feeds im Text, der
+  RSS-Titel beginnt mit dem Termin. `pubDate` bleibt bewusst der Vorstellungstermin (2026-12):
+  Kirby kennt kein „online seit", und `modified()` ließe Einträge bei jedem Panel-Edit springen.
 - **Multi-language: DE (default, bare root `/`) + EN (`/en`)** — definitions in
   `site/languages/`, enabled via `'languages' => true`. Content files are
   language-suffixed (`film.de.txt`); `scripts/migrate-content-multilang.php` migrates a
