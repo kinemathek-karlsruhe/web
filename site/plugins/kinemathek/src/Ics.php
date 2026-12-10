@@ -191,7 +191,10 @@ class Ics
             $parts[] = t('kinemathek.tickets', 'Tickets') . ': ' . $page->ticketUrl()->value();
         }
 
+        $image = Feed::image($page); // poster (Showing) / event image, or null
+
         return [
+            'image'       => $image ? ['url' => $image->url(), 'mime' => $image->mime()] : null,
             'uid'         => $page->icsUid(),
             'start'       => $start,
             'end'         => $end,
@@ -207,7 +210,8 @@ class Ics
      * The VEVENT content lines (unfolded) for one occurrence.
      *
      * @param array $data uid(string,req), start(DateTime,req), end(DateTime,req),
-     *                    summary, description, location, url, tzid
+     *                    summary, description, location, url, tzid,
+     *                    image (['url' => …, 'mime' => …] or null)
      * @return string[]
      */
     public static function vevent(array $data, \DateTime $now): array
@@ -233,6 +237,14 @@ class Ics
         if (!empty($data['url'])) {
             // URL is a URI value, not TEXT — do not escape commas/semicolons.
             $lines[] = 'URL:' . $data['url'];
+        }
+        if (!empty($data['image']['url'])) {
+            // Poster/event image, twice: IMAGE (RFC 7986) for current clients,
+            // ATTACH for apps that only read attachments (Appack's slider
+            // showed a calendar icon without it). Both are first-party URLs.
+            $fmt     = !empty($data['image']['mime']) ? ';FMTTYPE=' . $data['image']['mime'] : '';
+            $lines[] = 'IMAGE;VALUE=URI;DISPLAY=BADGE' . $fmt . ':' . $data['image']['url'];
+            $lines[] = 'ATTACH' . $fmt . ':' . $data['image']['url'];
         }
 
         $lines[] = 'END:VEVENT';

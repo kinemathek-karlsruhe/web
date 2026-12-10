@@ -159,7 +159,7 @@ class Feed
      * Poster (Showing) or event image. File refs are translate:false — read
      * them from the DEFAULT language, an empty EN copy would hide them on /en.
      */
-    protected static function image(Page $page): ?File
+    public static function image(Page $page): ?File
     {
         $default = kirby()->defaultLanguage()?->code();
         $owner   = $page->intendedTemplate()->name() === 'event' ? $page : $page->film();
