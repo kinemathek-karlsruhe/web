@@ -33,6 +33,8 @@ return [
 
         // Shared UI
         'kinemathek.tickets'      => 'Tickets',
+        'kinemathek.feed.program'     => 'Programme',
+        'kinemathek.feed.description' => 'The current programme of the Kinemathek Karlsruhe',
         'kinemathek.tickets.mars' => 'Tickets (Mars EDV)',
         'kinemathek.free'         => 'Free admission',
         'kinemathek.photo'        => 'Photo',

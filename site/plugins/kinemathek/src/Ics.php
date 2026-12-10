@@ -127,28 +127,95 @@ class Ics
     }
 
     /**
-     * Build a complete single-event VCALENDAR string.
+     * Everything one VEVENT needs, read from a Showing or Event page — shared
+     * by the single .ics downloads and the subscribable /programm.ics, so a
+     * calendar entry looks the same wherever it comes from. null when the page
+     * has no usable date.
      *
-     * @param array $data uid(string,req), start(DateTime,req), end(DateTime,req),
-     *                    summary, description, location, url, prodid, tzid
+     * Showing: SUMMARY = the film's title (own title as fallback), DTEND from
+     * the film's runtime. Event: DTEND from endDate (multi-day), else default.
+     * DESCRIPTION: Sonderinfo, synopsis/text, Fassung, then the ticket link
+     * (or „Freier Eintritt").
      */
-    public static function build(array $data): string
+    public static function occurrence(\Kirby\Cms\Page $page): ?array
     {
-        $tzid   = $data['tzid'] ?? 'Europe/Berlin';
-        $now    = new \DateTime('now', new \DateTimeZone('UTC'));
-        $prodid = $data['prodid'] ?? '-//Kinemathek Karlsruhe//Website//DE';
-
-        $lines   = [];
-        $lines[] = 'BEGIN:VCALENDAR';
-        $lines[] = 'VERSION:2.0';
-        $lines[] = 'PRODID:' . self::escapeText($prodid);
-        $lines[] = 'CALSCALE:GREGORIAN';
-        $lines[] = 'METHOD:PUBLISH';
-
-        foreach (self::berlinVtimezone() as $tzLine) {
-            $lines[] = $tzLine;
+        $start = $page->icsStart();
+        if ($start === null) {
+            return null;
         }
 
+        $tzid       = (string) (option('kinemathek.ics.timezone') ?? 'Europe/Berlin');
+        $defaultDur = max(1, (int) (option('kinemathek.ics.defaultDuration') ?? 120));
+        $isEvent    = $page->intendedTemplate()->name() === 'event';
+        $film       = $page->film(); // Showing → Film|null, Event → always null
+        $parts      = [];
+
+        if ($page->sonderinfo()->isNotEmpty()) {
+            $parts[] = $page->sonderinfo()->value();
+        }
+
+        if ($isEvent === true) {
+            $summary = $page->displayTitle();
+            $end     = null;
+            if ($page->endDate()->isNotEmpty()) {
+                try {
+                    $end = new \DateTime($page->endDate()->value(), new \DateTimeZone($tzid));
+                } catch (\Throwable $e) {
+                    $end = null;
+                }
+            }
+            if ($end === null || $end <= $start) {
+                $end = (clone $start)->modify('+' . $defaultDur . ' minutes');
+            }
+            if ($page->text()->isNotEmpty()) {
+                $parts[] = $page->text()->value();
+            }
+        } else {
+            $summary = ($film && $film->title()->isNotEmpty())
+                ? $film->title()->value()
+                : $page->displayTitle();
+            $runtime = ($film && $film->runtime()->isNotEmpty())
+                ? (int) $film->runtime()->value()
+                : $defaultDur;
+            $end = (clone $start)->modify('+' . max(1, $runtime) . ' minutes');
+            if ($film && $film->synopsis()->isNotEmpty()) {
+                $parts[] = $film->synopsis()->value();
+            }
+        }
+
+        if ($page->subtitles()->isNotEmpty()) {
+            $parts[] = t('kinemathek.showing.version', 'Fassung') . ': ' . $page->subtitles()->commaList();
+        }
+        if ($page->freeAdmission()->toBool()) {
+            $parts[] = t('kinemathek.free', 'Freier Eintritt');
+        } elseif ($page->ticketUrl()->isNotEmpty()) {
+            $parts[] = t('kinemathek.tickets', 'Tickets') . ': ' . $page->ticketUrl()->value();
+        }
+
+        return [
+            'uid'         => $page->icsUid(),
+            'start'       => $start,
+            'end'         => $end,
+            'summary'     => $summary,
+            'description' => implode("\n\n", $parts),
+            'location'    => $page->venue()->isNotEmpty() ? $page->venue()->value() : 'Kinemathek Karlsruhe',
+            'url'         => (string) $page->url(),
+            'tzid'        => $tzid,
+        ];
+    }
+
+    /**
+     * The VEVENT content lines (unfolded) for one occurrence.
+     *
+     * @param array $data uid(string,req), start(DateTime,req), end(DateTime,req),
+     *                    summary, description, location, url, tzid
+     * @return string[]
+     */
+    public static function vevent(array $data, \DateTime $now): array
+    {
+        $tzid = $data['tzid'] ?? 'Europe/Berlin';
+
+        $lines   = [];
         $lines[] = 'BEGIN:VEVENT';
         $lines[] = 'UID:' . $data['uid'];
         $lines[] = 'DTSTAMP:' . self::utcDateTime($now);
@@ -170,9 +237,53 @@ class Ics
         }
 
         $lines[] = 'END:VEVENT';
+        return $lines;
+    }
+
+    /**
+     * A complete VCALENDAR with any number of VEVENTs (all in Europe/Berlin).
+     *
+     * @param array[] $events  data arrays as for vevent() / occurrence()
+     * @param array   $meta    prodid, name (X-WR-CALNAME — subscribed calendars
+     *                         show it as the calendar's title), refresh (ISO
+     *                         duration hint for subscribers, e.g. PT6H)
+     */
+    public static function calendar(array $events, array $meta = []): string
+    {
+        $now    = new \DateTime('now', new \DateTimeZone('UTC'));
+        $prodid = $meta['prodid'] ?? '-//Kinemathek Karlsruhe//Website//DE';
+
+        $lines   = [];
+        $lines[] = 'BEGIN:VCALENDAR';
+        $lines[] = 'VERSION:2.0';
+        $lines[] = 'PRODID:' . self::escapeText($prodid);
+        $lines[] = 'CALSCALE:GREGORIAN';
+        $lines[] = 'METHOD:PUBLISH';
+        if (!empty($meta['name'])) {
+            $lines[] = 'X-WR-CALNAME:' . self::escapeText($meta['name']);
+            $lines[] = 'X-WR-TIMEZONE:Europe/Berlin';
+        }
+        if (!empty($meta['refresh'])) {
+            $lines[] = 'REFRESH-INTERVAL;VALUE=DURATION:' . $meta['refresh'];
+            $lines[] = 'X-PUBLISHED-TTL:' . $meta['refresh'];
+        }
+
+        foreach (self::berlinVtimezone() as $tzLine) {
+            $lines[] = $tzLine;
+        }
+        foreach ($events as $data) {
+            array_push($lines, ...self::vevent($data, $now));
+        }
+
         $lines[] = 'END:VCALENDAR';
 
         $folded = array_map([self::class, 'foldLine'], $lines);
         return implode(self::CRLF, $folded) . self::CRLF;
+    }
+
+    /** A single-event VCALENDAR (the per-showing / per-event download). */
+    public static function build(array $data): string
+    {
+        return self::calendar([$data], ['prodid' => $data['prodid'] ?? '-//Kinemathek Karlsruhe//Website//DE']);
     }
 }

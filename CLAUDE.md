@@ -117,6 +117,11 @@ node --check site/plugins/kinemathek-tmdb/index.js   # the Panel field is no-bui
 - Controllers are matched by **template name** (`film.php` = single, `films.php` = archive).
   Public templates are primitive; the Panel UI (blueprints + the TMDB field) is the designed
   surface.
+- **Abonnierbare Feeds** (für die App/Appack, Kalender, Feedreader): `/programm.ics` (alle
+  kommenden Vorstellungen + Events als ein Kalender, mit Ticketlink) und `/feed.xml` (RSS 2.0,
+  ein Item je Termin mit vollem Text + Bild als `enclosure`), beide auch unter `/en/`. Routen im
+  Plugin `kinemathek/core` (`language: '*'`), Logik in `Kinemathek\Feed`; die VEVENT-Daten kommen
+  aus `Ics::occurrence()` — dieselbe Quelle wie die Einzel-`.ics` an Vorstellung/Event.
 - **Multi-language: DE (default, bare root `/`) + EN (`/en`)** — definitions in
   `site/languages/`, enabled via `'languages' => true`. Content files are
   language-suffixed (`film.de.txt`); `scripts/migrate-content-multilang.php` migrates a

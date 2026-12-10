@@ -27,6 +27,7 @@ date_default_timezone_set((string) (option('kinemathek.ics.timezone') ?? 'Europe
 load([
     'Kinemathek\\Kinemathek'      => __DIR__ . '/classes/Kinemathek.php',
     'Kinemathek\\Ics'             => __DIR__ . '/src/Ics.php',
+    'Kinemathek\\Feed'            => __DIR__ . '/src/Feed.php',
     'Kinemathek\\ShowingCreateDialog' => __DIR__ . '/src/ShowingCreateDialog.php',
     'Kinemathek\\OccurrenceTrait' => __DIR__ . '/models/OccurrenceTrait.php',
     'Kinemathek\\FilmPage'        => __DIR__ . '/models/FilmPage.php',
@@ -68,6 +69,23 @@ App::plugin('kinemathek/core', [
         'ics' => [
             'mime' => 'text/calendar',
             'type' => 'document',
+        ],
+    ],
+
+    // Abonnierbare Programm-Feeds (App / Appack, Kalender, Feedreader):
+    // /programm.ics und /feed.xml, je auch unter /en/. `language: *` lässt
+    // Kirby die Route für jede Sprache (mit Präfix) anlegen und die Sprache
+    // setzen — t() und die Inhalte kommen dann schon richtig übersetzt.
+    'routes' => [
+        [
+            'pattern'  => 'programm.ics',
+            'language' => '*',
+            'action'   => fn () => Kinemathek\Feed::ics(kirby()),
+        ],
+        [
+            'pattern'  => 'feed.xml',
+            'language' => '*',
+            'action'   => fn () => Kinemathek\Feed::rss(kirby()),
         ],
     ],
 

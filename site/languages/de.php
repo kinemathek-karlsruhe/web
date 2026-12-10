@@ -41,6 +41,8 @@ return [
 
         // Shared UI
         'kinemathek.tickets'      => 'Tickets',
+        'kinemathek.feed.program'     => 'Programm',
+        'kinemathek.feed.description' => 'Das aktuelle Programm der Kinemathek Karlsruhe',
         'kinemathek.tickets.mars' => 'Tickets (Mars EDV)',
         'kinemathek.free'         => 'Freier Eintritt',
         'kinemathek.photo'        => 'Foto',
