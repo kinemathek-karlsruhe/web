@@ -42,9 +42,7 @@ $jobs = [
 
         Für den Versand nutzen wir den Dienst Loops der Astrodon Corporation, USA. Dort werden Ihre E-Mail-Adresse und gegebenenfalls Ihr Name gespeichert. Der Anbieter ist für uns als Auftragsverarbeiter nach Art. 28 DSGVO tätig. Dabei werden Daten in die USA übermittelt. Grundlage ist der Angemessenheitsbeschluss der EU-Kommission zum EU-U.S. Data Privacy Framework (Art. 45 DSGVO), nach dem der Anbieter zertifiziert ist. Weitere Informationen: (link: https://loops.so/privacy text: Datenschutzhinweise von Loops rel: noopener noreferrer)
 
-        **Messung von Öffnungen und Klicks:** Wir messen, ob und wann Sie den Newsletter öffnen und welche Links Sie anklicken. Dazu enthält der Newsletter ein kleines Bild, das beim Öffnen geladen wird, und Links, die den Klick erfassen. So sehen wir, welche Themen interessieren. Rechtsgrundlage ist Ihre Einwilligung, die Sie mit der Anmeldung erteilen (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).
-
-        Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen und den Newsletter abbestellen. Eine kurze E-Mail an info@kinemathek-karlsruhe.de genügt. Die Messung lässt sich nicht einzeln abschalten; sie endet mit der Abmeldung. Wir löschen Ihre Adresse dann aus dem Verteiler. Den Nachweis Ihrer Einwilligung bewahren wir bis zu drei Jahre auf, um uns gegen mögliche Ansprüche verteidigen zu können (Art. 6 Abs. 1 lit. f DSGVO).
+        Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen und den Newsletter abbestellen. Eine kurze E-Mail an info@kinemathek-karlsruhe.de genügt. Wir löschen Ihre Adresse dann aus dem Verteiler. Den Nachweis Ihrer Einwilligung bewahren wir bis zu drei Jahre auf, um uns gegen mögliche Ansprüche verteidigen zu können (Art. 6 Abs. 1 lit. f DSGVO).
         KT,
     ],
     'en' => [
@@ -59,9 +57,7 @@ $jobs = [
 
         We use the service Loops, provided by Astrodon Corporation, USA, to send the newsletter. Your email address and, where provided, your name are stored there. The provider acts on our behalf as a data processor in accordance with Article 28 of the GDPR. This involves transferring data to the USA. The transfer is based on the European Commission’s adequacy decision for the EU-U.S. Data Privacy Framework (Article 45 of the GDPR), under which the provider is certified. Further information: (link: https://loops.so/privacy text: Loops privacy policy rel: noopener noreferrer)
 
-        **Measuring opens and clicks:** We measure whether and when you open the newsletter and which links you click. For this purpose, the newsletter contains a small image that is loaded when you open it, and links that record the click. This shows us which topics are of interest. The legal basis is your consent, which you give when subscribing (Article 6(1)(a) of the GDPR, Section 25(1) of the TDDDG).
-
-        You may withdraw your consent and unsubscribe at any time with effect for the future by sending a short email to info@kinemathek-karlsruhe.de. The measurement cannot be switched off separately; it ends when you unsubscribe. We will then delete your address from the mailing list. We keep proof of your consent for up to three years in order to defend ourselves against possible claims (Article 6(1)(f) of the GDPR).
+        You may withdraw your consent and unsubscribe at any time with effect for the future by sending a short email to info@kinemathek-karlsruhe.de. We will then delete your address from the mailing list. We keep proof of your consent for up to three years in order to defend ourselves against possible claims (Article 6(1)(f) of the GDPR).
         KT,
     ],
 ];

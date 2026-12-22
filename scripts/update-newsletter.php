@@ -53,7 +53,7 @@ $values = [
 
         Der Knopf öffnet eine vorbereitete E-Mail an (link: mailto:info@kinemathek-karlsruhe.de?subject=Newsletter%20abonnieren text: info@kinemathek-karlsruhe.de) – einfach abschicken.
 
-        Wir messen, ob der Newsletter geöffnet wird und welche Links angeklickt werden. Mit der Anmeldung willigen Sie darin ein. Mehr dazu in unseren (link: datenschutz text: Datenschutzhinweisen).
+        Mehr zum Umgang mit Ihren Daten steht in unseren (link: datenschutz text: Datenschutzhinweisen).
 
         Abmelden können Sie sich jederzeit mit einer kurzen E-Mail an dieselbe Adresse.
         KT,
@@ -73,7 +73,7 @@ $values = [
 
         The button opens a prepared e-mail to (link: mailto:info@kinemathek-karlsruhe.de?subject=Subscribe%20to%20the%20newsletter text: info@kinemathek-karlsruhe.de) – just send it.
 
-        We measure whether the newsletter is opened and which links are clicked. By subscribing, you consent to this. Read more in our (link: datenschutz lang: en text: privacy notice).
+        Read more about how we handle your data in our (link: datenschutz lang: en text: privacy notice).
 
         You can unsubscribe at any time by sending a short e-mail to the same address.
         KT,

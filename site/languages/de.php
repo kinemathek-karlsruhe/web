@@ -146,7 +146,7 @@ return [
         'kinemathek.newsletter.hint'    => 'Das Programm per E-Mail?',
         'kinemathek.newsletter.button'  => 'Newsletter abonnieren',
         'kinemathek.newsletter.subject' => 'Newsletter abonnieren',
-        'kinemathek.newsletter.body'    => "Guten Tag,\r\n\r\nich möchte den Newsletter der Kinemathek Karlsruhe abonnieren. Bitte nehmen Sie diese E-Mail-Adresse in den Verteiler auf.\r\n\r\nIch bin damit einverstanden, dass gemessen wird, ob ich den Newsletter öffne und welche Links ich anklicke. Meine Einwilligung kann ich jederzeit widerrufen. Datenschutzhinweise: https://kinemathek-karlsruhe.de/datenschutz\r\n\r\nName (freiwillig): \r\n\r\nViele Grüße",
+        'kinemathek.newsletter.body'    => "Guten Tag,\r\n\r\nich möchte den Newsletter der Kinemathek Karlsruhe abonnieren. Bitte nehmen Sie diese E-Mail-Adresse in den Verteiler auf.\r\n\r\nMeine Einwilligung kann ich jederzeit widerrufen. Datenschutzhinweise: https://kinemathek-karlsruhe.de/datenschutz\r\n\r\nName (freiwillig): \r\n\r\nViele Grüße",
 
         // Fassungen (spelled-out subtitle markers in the detail panel)
         'kinemathek.version.omu'  => 'Originalfassung mit deutschen Untertiteln',
