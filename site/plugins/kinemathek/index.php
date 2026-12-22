@@ -281,6 +281,9 @@ App::plugin('kinemathek/core', [
          * Seite gar nicht eingegrenzt ist — eine unkonfigurierte Bereichsseite
          * zeigt nichts (statt den ganzen Kalender), und „nichts konfiguriert"
          * ist etwas anderes als „gerade nichts im Programm".
+         * Mit dem Schalter `includeSubpages` kommen die Termine aller
+         * gelisteten Bereichs-Unterseiten dazu (Foyer: Lost + Found, KinoBar …),
+         * jeder Termin nur einmal, chronologisch einsortiert.
          * Genutzt vom Controller `collection.php` und von den Karteikarten
          * (`subpage-cards`: Reihen ohne Termine rutschen nach unten).
          */
@@ -309,19 +312,38 @@ App::plugin('kinemathek/core', [
                 $presetFacets['discussion'] = '1';
             }
 
+            // Termine der Unterseiten einsammeln: null = keine Unterseite ist
+            // eingegrenzt (oder der Schalter ist aus).
+            $fromSubpages = null;
+            if ($cfg->get('includeSubpages')->toBool() === true) {
+                foreach ($this->index()->listed() as $sub) {
+                    if ($sub->intendedTemplate()->name() !== 'collection') {
+                        continue;
+                    }
+                    if ($program = $sub->collectionProgram()) {
+                        $fromSubpages = ($fromSubpages ?? new Pages([]))->merge($program);
+                    }
+                }
+            }
+
             if ($categories === [] && $presetFacets === []) {
-                return null;
+                return $fromSubpages?->sortBy(fn ($item) => $item->timestamp() ?? PHP_INT_MAX, 'asc');
             }
 
             // Nur Vorfilter gesetzt -> Programm ohne Kategorie-Einschränkung,
             // dann auf die Facetten verengt. Die deutschen Vorfilterwerte gegen
             // die DEFAULT-Sprach-Facetten der Filme/Termine abgleichen (s.
             // filterByFacets()), sonst fiele auf /en jedes Ergebnis weg.
-            return Kinemathek\Kinemathek::filterByFacets(
+            $own = Kinemathek\Kinemathek::filterByFacets(
                 Kinemathek\Kinemathek::program(['categories' => $categories ?: null]),
                 $presetFacets,
                 $lang
             );
+
+            return $fromSubpages === null
+                ? $own
+                : $own->merge($fromSubpages)
+                    ->sortBy(fn ($item) => $item->timestamp() ?? PHP_INT_MAX, 'asc');
         },
 
         /**

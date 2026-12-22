@@ -56,7 +56,11 @@ im Programm hat, stehen in einer zweiten Gruppe unter „Aktuell keine Termine"
 (`kinemathek.mb.subpages.idle`). Gezählt wird mit der Seiten-Methode `collectionProgram()`
 — derselben, die der Controller `collection.php` für die Liste nutzt (`null` = gar nicht
 eingegrenzt → bleibt oben). Der Seiten-Cache läuft um Mitternacht ab, so rutscht eine Reihe
-am Tag nach ihrem letzten Termin ohne Panel-Edit nach unten.
+am Tag nach ihrem letzten Termin ohne Panel-Edit nach unten. Der Schalter `includeSubpages`
+(„Termine der Unterseiten mit anzeigen", `collection.yml`, `translate: false`, Standard aus)
+nimmt in `collectionProgram()` die Termine aller gelisteten Bereichs-Unterseiten dazu — gedacht
+für das Foyer. Bewusst kein Automatismus: Festivals und Filmbildung bekämen sonst Termine,
+die ihre eigene Kategorie nicht tragen.
 
 **Bereichsseite mit Plakat** — hat eine Bereichsseite (`collection.php`) mindestens ein
 `bilder`-Bild mit `groesse: gross`, läuft die Bildspalte (1/3) ab dem Intro neben der GANZEN

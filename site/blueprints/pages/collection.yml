@@ -42,6 +42,16 @@ columns:
             help: >-
               Kommende Vorstellungen/Events mit diesen Kategorien erscheinen
               automatisch unter der Einleitung.
+          includeSubpages:
+            label: Termine der Unterseiten mit anzeigen
+            type: toggle
+            translate: false
+            default: false
+            help: >-
+              An = zusätzlich erscheinen hier alle kommenden Termine der
+              gelisteten Unterseiten (z. B. Foyer: Lost + Found, KinoBar).
+              Was eine Unterseite zeigt, bestimmen deren eigene Kategorien
+              und Vorfilter.
           text:
             label: Weiterer Text
             type: textarea
