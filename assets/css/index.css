@@ -1346,6 +1346,23 @@ body {
 .custom-page { padding-block: 1.2rem; }
 .custom-bare { padding: 0; }
 
+/* Newsletter-Hinweis zwischen Spielplan und Fußzeile (snippet `newsletter-hint`) */
+.newsletter-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .9rem;
+  margin: 0 0 1.4rem;
+  padding: .55rem .7rem;
+  background: var(--bar);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.newsletter-hint .btn { font-size: .95rem; }
+/* Handy: Abstand zu den Reihen-Kacheln darüber */
+@media (max-width: 719px) { .newsletter-hint { margin-top: 1.1rem; } }
+@media print { .newsletter-hint { display: none; } }
+
 /* ---------- Colophon ---------- */
 
 .colophon {

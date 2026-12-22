@@ -54,6 +54,15 @@ return [
 			"pattern" => "en/mitglied-werden",
 			"action" => fn () => go(url("en/ueber-uns/mitglied-werden"), 301),
 		],
+		// Kurzadresse für Flyer und Monatsblatt.
+		[
+			"pattern" => "newsletter",
+			"action" => fn () => go(url("ueber-uns/newsletter"), 301),
+		],
+		[
+			"pattern" => "en/newsletter",
+			"action" => fn () => go(url("en/ueber-uns/newsletter"), 301),
+		],
 	],
 
 	"kinemathek" => [

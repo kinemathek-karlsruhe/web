@@ -132,6 +132,12 @@ return [
         'kinemathek.mb.office'           => 'Office',
         'kinemathek.mb.support'          => 'Kindly supported by Filmförderung Baden-Württemberg and the City of Karlsruhe',
 
+        // Newsletter: hint below the programme + prepared e-mail
+        'kinemathek.newsletter.hint'    => 'The programme by e-mail?',
+        'kinemathek.newsletter.button'  => 'Subscribe to the newsletter',
+        'kinemathek.newsletter.subject' => 'Subscribe to the newsletter',
+        'kinemathek.newsletter.body'    => "Hello,\r\n\r\nI would like to subscribe to the Kinemathek Karlsruhe newsletter. Please add this e-mail address to the mailing list.\r\n\r\nI agree that it is measured whether I open the newsletter and which links I click. I can withdraw my consent at any time. Privacy notice: https://kinemathek-karlsruhe.de/en/datenschutz\r\n\r\nName (optional): \r\n\r\nKind regards",
+
         // Versions (spelled-out subtitle markers in the detail panel)
         'kinemathek.version.omu'  => 'Original version with German subtitles',
         'kinemathek.version.omeu' => 'Original version with English subtitles',

@@ -18,6 +18,9 @@
     <?php if ($membership = $site->find('ueber-uns/mitglied-werden')): ?>
       <span class="sep">|</span><a href="<?= $membership->url() ?>"><?= html($membership->title()) ?></a>
     <?php endif ?>
+    <?php if ($newsletter = $site->find('ueber-uns/newsletter')): ?>
+      <span class="sep">|</span><a href="<?= $newsletter->url() ?>"><?= html($newsletter->title()) ?></a>
+    <?php endif ?>
     <?php if ($vouchers = $site->find('kontakt/gutscheine')): ?>
       <span class="sep">|</span><a href="<?= $vouchers->url() ?>"><?= html($vouchers->title()) ?></a>
     <?php endif ?>

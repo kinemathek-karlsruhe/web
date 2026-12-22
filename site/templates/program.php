@@ -105,6 +105,10 @@
     </nav>
   <?php endif ?>
 
+  <?php if (!$past): ?>
+    <?php snippet('newsletter-hint') ?>
+  <?php endif ?>
+
   <?php snippet('monatsblatt-colophon') ?>
 
   </div><?php /* /#pivot-content */ ?>
